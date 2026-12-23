@@ -1,0 +1,83 @@
+[project]
+name = "layout-generator"
+version = "0.1.0"
+description = "Furniture layout generation"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+layout-generator-cli = "layout_generator.cli:main"
+layout-generator-gui = "layout_generator.gui:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+  "mypy>=2.5.0",
+  "pytest>=9.2.0",
+  "ruff>=0.17.8",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+
+[tool.ruff.format]
+quote-style = "double"
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = [
+  "A",
+  "ASYNC",
+  "B",
+  "C4",
+  "C90",
+  "DTZ",
+  "E",
+  "ERA",
+  "F",
+  "FLY",
+  "FURB",
+  "G",
+  "I",
+  "ICN",
+  "LOG",
+  "N",
+  "PERF",
+  "PIE",
+  "PL",
+  "PT",
+  "PTH",
+  "RET",
+  "RSE",
+  "RUF",
+  "S",
+  "SIM",
+  "SLOT",
+  "T100",
+  "TID",
+  "TRY",
+  "UP",
+  "W",
+]
+
+ignore = [
+  "RUF001",
+  "RUF002",
+  "RUF003",
+  "TRY003",
+]
+
+[tool.mypy]
+extra_checks = true
+strict_equality_for_none = true
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
